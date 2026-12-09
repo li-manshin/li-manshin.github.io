@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Limhanshin의 개인 포트폴리오와 게임 탐색 프로젝트 GAMAC">
+  <title>Limhanshin · 포트폴리오</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&amp;family=Noto+Sans+KR:wght@400;500;600;700;800&amp;display=swap">
+  <link rel="stylesheet" href="./portfolio/style.css">
+  <script type="module" src="./portfolio/chat.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#about">본문으로 건너뛰기</a>
+  <header class="site-header">
+    <div class="frame header-inner">
+      <a class="wordmark" href="./">Limhanshin<span>.</span></a>
+      <nav aria-label="포트폴리오 메뉴">
+        <a href="#about">소개</a>
+        <a href="#projects">프로젝트</a>
+        <a href="#chat">챗봇</a>
+      </nav>
+    </div>
+  </header>
+  <main class="frame">
+    <section class="intro" id="about" aria-labelledby="intro-title">
+      <div>
+        <h1 id="intro-title">안녕하세요,<br>Limhanshin입니다<span>.</span></h1>
+        <p class="intro-text">게임을 고르는 과정을 더 편하게 만들고 싶어, 판매처와 기기, 장르를 기준으로 게임을 탐색하는 웹 프로젝트 <strong>GAMAC</strong>을 만들고 있습니다.</p>
+        <a class="primary-link" href="#projects">프로젝트 둘러보기 <span aria-hidden="true">↓</span></a>
+      </div>
+      <dl class="project-facts">
+        <div><dt>프로젝트</dt><dd>GAMAC</dd></div>
+        <div><dt>분야</dt><dd>게임 탐색 및 추천</dd></div>
+        <div><dt>데이터</dt><dd>IGDB</dd></div>
+      </dl>
+    </section>
+
+    <section class="project-section" id="projects" aria-labelledby="projects-title">
+      <div class="section-heading">
+        <div>
+          <h2 id="projects-title">GAMAC</h2>
+          <p>게임 추천을 둘러보고, 원하는 판매처나 기기와 장르를 골라 게임을 찾아보세요.</p>
+        </div>
+        <a class="secondary-link" href="./projects/game-recommend/" target="_blank" rel="noopener">GAMAC 새 탭에서 열기 <span aria-hidden="true">↗</span></a>
+      </div>
+      <iframe class="project-preview" src="./projects/game-recommend/" title="GAMAC 게임 탐색 데모" loading="lazy"></iframe>
+    </section>
+
+    <section class="chat-section" id="chat" aria-labelledby="chat-title">
+      <div class="chat-intro">
+        <h2 id="chat-title">포트폴리오 챗봇</h2>
+        <p>GAMAC과 포트폴리오에 관한 질문을 해 보세요.</p>
+        <p id="chat-status" class="chat-status" role="status">미리 준비한 질문으로 체험할 수 있습니다.</p>
+      </div>
+      <div class="chat-panel">
+        <div id="chat-log" class="chat-log" role="log" aria-label="챗봇 대화" aria-live="polite">
+          <p class="chat-message"><span class="chat-speaker">챗봇</span>안녕하세요! GAMAC을 소개해 드릴게요.</p>
+        </div>
+        <div id="chat-suggestions" class="chat-suggestions" aria-label="챗봇 예시 질문">
+          <button type="button" data-question="project">GAMAC은 무엇인가요?</button>
+          <button type="button" data-question="filters">게임은 어떻게 찾나요?</button>
+          <button type="button" data-question="data">데이터는 어디에서 오나요?</button>
+        </div>
+        <form id="chat-form" class="chat-form" hidden>
+          <label for="chat-input" class="visually-hidden">메시지</label>
+          <input id="chat-input" type="text" placeholder="질문을 입력하세요" maxlength="1000" required>
+          <button type="submit">보내기</button>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="frame footer-inner">
+      <span>Limhanshin</span>
+      <a href="https://github.com/li-manshin" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+  </footer>
+</body>
+</html>

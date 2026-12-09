@@ -2,6 +2,7 @@ import { fileURLToPath } from 'node:url';
 import cors from 'cors';
 import dotenv from 'dotenv';
 import express from 'express';
+import chatRouter from './routes/chat.js';
 import gamesRouter from './routes/games.js';
 import genresRouter from './routes/genres.js';
 import { IgdbServiceError } from './services/igdb.js';
@@ -17,6 +18,8 @@ const port = Number(process.env.PORT || 3000);
 const frontendDirectory = fileURLToPath(
   new URL('../projects/game-recommend/', import.meta.url),
 );
+const portfolioIndex = fileURLToPath(new URL('../index.html', import.meta.url));
+const portfolioAssets = fileURLToPath(new URL('../portfolio/', import.meta.url));
 
 if (process.env.NODE_ENV !== 'production') {
   app.use('/api', cors({
@@ -32,8 +35,11 @@ app.get('/api/health', (_request, response) => {
 
 app.use('/api/games', gamesRouter);
 app.use('/api/genres', genresRouter);
+app.use('/api/chat', chatRouter);
 
-app.use(express.static(frontendDirectory));
+app.get(['/', '/index.html'], (_request, response) => response.sendFile(portfolioIndex));
+app.use('/portfolio', express.static(portfolioAssets));
+app.use('/projects/game-recommend', express.static(frontendDirectory));
 
 app.use((_request, response) => {
   response.status(404).json({ error: 'Not found' });

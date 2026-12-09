@@ -4,6 +4,8 @@
 
 [GAMAC 발표용 데모](https://li-manshin.github.io/projects/game-recommend/)에서는 저장된 IGDB 데이터로 홈 화면과 판매처·기기·장르 탐색을 체험할 수 있습니다.
 
+[개인 포트폴리오](https://li-manshin.github.io/)에는 소개, 내장 GAMAC 데모, 프로젝트 안내 챗봇이 있습니다.
+
 ## GAMAC 주요 기능 계획
 
 - 인기 게임 슬라이드 배너와 오늘의 추천 게임 카드 목록
@@ -25,9 +27,13 @@ npm ci
 npm run dev
 ```
 
-서버는 기본적으로 `http://127.0.0.1:3000/`에서 연결 상태 확인 화면을 제공하며, `/api/health`는 서버 상태를 JSON으로 반환합니다. 파일 변경 감시 없이 실행하려면 `npm start`를 사용합니다.
+로컬 서버에서 포트폴리오는 `http://127.0.0.1:3000/`, GAMAC 단독 화면은 `http://127.0.0.1:3000/projects/game-recommend/`입니다. `/api/health`는 서버 상태를 JSON으로 반환합니다. 파일 변경 감시 없이 실행하려면 `npm start`를 사용합니다.
 
 로컬 환경변수를 설정하려면 `server/.env.example`을 참고해 `server/.env`를 작성합니다. 연결 상태 확인은 Twitch 인증 정보 없이 실행할 수 있습니다.
+
+### 포트폴리오 챗봇
+
+공개 GitHub Pages에서는 준비된 질문으로 챗봇을 체험할 수 있습니다. GPT 자유 질문을 로컬에서 사용하려면 `server/.env`에 `OPENAI_API_KEY`를 추가하고 서버를 재시작합니다. 기본 모델은 `gpt-5.4-mini`이며 `OPENAI_MODEL`로 지정할 수 있습니다. 키는 서버 환경변수에 보관합니다. 공개 사이트에서 GPT 자유 질문을 제공하려면 별도의 백엔드 배포와 연결이 필요합니다.
 
 ### 게임 조회 API
 
