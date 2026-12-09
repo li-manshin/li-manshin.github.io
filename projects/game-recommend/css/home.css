@@ -528,6 +528,7 @@ main#home {
 }
 
 .browse-scope p {
+  overflow-wrap: anywhere;
   padding: 0.3rem 0.8rem;
   border: 1px solid var(--color-accent);
   border-radius: var(--radius-pill);
@@ -569,17 +570,6 @@ main#home {
 
 .browse-more button:not([hidden]) {
   margin-top: 1.5rem;
-}
-
-.game-spotlight {
-  max-width: 25rem;
-  margin-block: 1rem;
-}
-
-.game-spotlight > p {
-  margin-bottom: 0.5rem;
-  color: var(--color-text-secondary);
-  font-size: 0.875rem;
 }
 
 .site-footer {

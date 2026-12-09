@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>랜덤 게임 추천 | GAMAC</title>
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700&amp;display=swap">
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/header.css">
+    <link rel="stylesheet" href="./css/home.css">
+    <link rel="stylesheet" href="./css/recommend.css">
+    <script type="module" src="./js/recommend.js"></script>
+  </head>
+  <body>
+    <header class="page-header">
+      <nav class="container recommend-nav" aria-label="랜덤 추천 내비게이션">
+        <span class="header-brand"><a id="recommend-home" href="./" aria-label="GAMAC 홈">GAMAC</a></span>
+        <a class="header-nav-item" id="recommend-discover" href="./#discover">게임 탐색</a>
+      </nav>
+    </header>
+    <main class="container recommend-page">
+      <h1>랜덤 게임 추천</h1>
+      <p class="recommend-muted" id="recommend-criteria">IGDB에서 표지와 출시일을 확인할 수 있고 평가가 10건 이상인 출시작을 추천합니다.</p>
+      <p class="recommend-muted" id="recommend-preview" hidden>정적 데모는 저장된 IGDB 스냅숏의 게임만 추천합니다. 현재 스냅숏에는 평가 건수와 출시일이 없어 두 기준의 충족 여부를 확인할 수 없습니다.</p>
+      <div class="recommend-layout">
+        <form class="recommend-panel" id="recommend-form">
+          <h2>추천 조건</h2>
+          <fieldset aria-describedby="recommend-genre-help">
+            <legend>장르</legend>
+            <p class="recommend-muted" id="recommend-genre-help">여러 장르를 선택하면 그중 하나 이상에 해당하는 게임을 추천합니다.</p>
+            <p class="recommend-muted" id="recommend-genre-status" role="status" hidden></p>
+            <button class="recommend-secondary" id="recommend-genre-retry" type="button" hidden>장르 다시 불러오기</button>
+            <div class="genre-filters" id="recommend-genres" hidden></div>
+          </fieldset>
+          <div class="recommend-device">
+            <label for="recommend-device">지원 기기</label>
+            <select id="recommend-device" name="device">
+              <option value="">모든 기기</option>
+              <option value="pc">PC</option>
+              <option value="playstation">PlayStation</option>
+              <option value="xbox">Xbox</option>
+              <option value="switch">Nintendo Switch</option>
+              <option value="mobile">Mobile</option>
+            </select>
+          </div>
+          <div class="recommend-actions">
+            <button class="primary-action" id="recommend-submit" type="submit">추천받기</button>
+            <button class="recommend-secondary" id="recommend-reset" type="button">조건 초기화</button>
+          </div>
+        </form>
+        <section class="recommend-panel" aria-labelledby="recommend-result-heading">
+          <h2 id="recommend-result-heading">추천 결과</h2>
+          <p class="recommend-muted" id="recommend-status" role="status">추천받기를 누르면 게임 한 개를 표시합니다.</p>
+          <p class="recommend-muted" id="recommend-scope" hidden></p>
+          <button class="recommend-secondary" id="recommend-retry" type="button" hidden>다시 시도</button>
+          <div id="recommend-card" aria-busy="false"></div>
+          <a class="primary-action" id="recommend-detail" href="./" hidden>게임 상세 정보 보기</a>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

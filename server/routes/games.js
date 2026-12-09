@@ -1,15 +1,19 @@
 import { Router } from 'express';
-import { getIgdbGames, getIgdbGenres } from '../services/igdb.js';
-import { normalizeGame } from '../services/normalize-game.js';
+import { getIgdbGame, getIgdbGames, searchIgdbGames } from '../services/igdb.js';
+import { normalizeGame, normalizeGameDetail } from '../services/normalize-game.js';
 import { DEVICE_FILTERS, STORE_FILTERS } from '../services/discovery-filters.js';
+import { areKnownGenreIds, parseGenreIds, positiveInteger } from './game-query.js';
 
 const gamesRouter = Router();
-const QUERY_KEYS = new Set(['genres', 'limit', 'after', 'sort', 'store', 'device']);
+const QUERY_KEYS = new Set(['genres', 'limit', 'after', 'sort', 'store', 'device', 'q', 'offset']);
+const MAX_SEARCH_LENGTH = 120;
+const MAX_OFFSET = 2_147_483_647;
 
-function positiveInteger(value, max = 2_147_483_647) {
-  if (typeof value !== 'string' || !/^[1-9]\d{0,9}$/.test(value)) return null;
-  const number = Number(value);
-  return number <= max ? number : null;
+function parseSearchTerm(value) {
+  if (typeof value !== 'string') return null;
+  const term = value.trim();
+  if (!term || term.length > MAX_SEARCH_LENGTH || /[\p{Cc}\p{Cs}\p{Zl}\p{Zp}]/u.test(term)) return null;
+  return term;
 }
 
 function parseQuery(query) {
@@ -18,21 +22,23 @@ function parseQuery(query) {
   const after = query.after === undefined ? null : positiveInteger(query.after);
   const store = query.store ?? null;
   const device = query.device ?? null;
+  const searching = query.q !== undefined;
+  const term = searching ? parseSearchTerm(query.q) : null;
+  const offset = query.offset === undefined || query.offset === '0' ? 0 : positiveInteger(query.offset, MAX_OFFSET);
   const filtered = store !== null || device !== null || query.genres !== undefined || after !== null;
-  const sort = query.sort ?? (filtered ? 'id' : 'popular');
-  if (!limit || (query.after !== undefined && !after) || !['id', 'popular'].includes(sort)) return null;
-  if (sort === 'popular' && filtered) return null;
-  if ((store !== null && !STORE_FILTERS.has(store)) || (device !== null && !DEVICE_FILTERS.has(device))) return null;
-  if (store !== null && device !== null) return null;
-
-  let genres = [];
-  if (query.genres !== undefined) {
-    if (typeof query.genres !== 'string' || query.genres.length > 549) return null;
-    const ids = query.genres.split(',').map((value) => positiveInteger(value));
-    if (ids.length > 50 || ids.includes(null)) return null;
-    genres = [...new Set(ids)].sort((a, b) => a - b);
+  const sort = query.sort ?? (searching ? 'relevance' : filtered ? 'id' : 'popular');
+  if (!limit || (query.after !== undefined && !after)) return null;
+  if (searching) {
+    if (!term || offset === null || sort !== 'relevance' || after !== null || store !== null || device !== null) return null;
+  } else {
+    if (query.offset !== undefined || !['id', 'popular'].includes(sort) || (sort === 'popular' && filtered)) return null;
+    if ((store !== null && !STORE_FILTERS.has(store)) || (device !== null && !DEVICE_FILTERS.has(device))) return null;
+    if (store !== null && device !== null) return null;
   }
-  return { genres, after, limit, sort, store, device };
+
+  const genres = parseGenreIds(query.genres);
+  if (!genres) return null;
+  return { genres, after, limit, sort, store, device, term, offset };
 }
 
 function badQuery(response, message) {
@@ -42,14 +48,21 @@ function badQuery(response, message) {
 gamesRouter.get('/', async (request, response) => {
   const query = parseQuery(request.query);
   if (!query) {
-    return badQuery(response, 'genres는 쉼표로 구분한 장르 ID, limit은 1~50, after는 양의 게임 ID를 사용하세요. store와 device 중 지원되는 한 가지를 선택할 수 있으며, 필터와 커서는 id 정렬에서 사용할 수 있습니다.');
+    return badQuery(response, '검색에는 q(앞뒤 공백 제거 후 1~120자), genres, limit, offset(0 이상의 정수)을 사용할 수 있습니다. 일반 탐색에는 genres, limit(1~50), after(양의 게임 ID), sort, store 또는 device를 사용하세요.');
   }
 
-  if (query.genres.length) {
-    const known = new Set((await getIgdbGenres()).map(({ id }) => id));
-    if (query.genres.some((id) => !known.has(id))) {
-      return badQuery(response, '존재하는 IGDB 장르 ID를 사용하세요.');
-    }
+  if (!await areKnownGenreIds(query.genres)) {
+    return badQuery(response, '존재하는 IGDB 장르 ID를 사용하세요.');
+  }
+
+  if (query.term !== null) {
+    const { records, nextOffset } = await searchIgdbGames(query);
+    const games = records.map(normalizeGame);
+    return response.json({
+      count: games.length,
+      games,
+      pagination: { limit: query.limit, hasMore: nextOffset !== null, nextCursor: null, offset: query.offset, nextOffset },
+    });
   }
 
   const paginated = query.sort === 'id';
@@ -61,6 +74,19 @@ gamesRouter.get('/', async (request, response) => {
     games,
     pagination: { limit: query.limit, hasMore, nextCursor: hasMore ? games.at(-1).id : null },
   });
+});
+
+gamesRouter.get('/:id', async (request, response) => {
+  const id = positiveInteger(request.params.id);
+  if (id === null) {
+    return response.status(400).json({ error: { code: 'INVALID_GAME_ID', message: '올바른 게임 ID를 입력해 주세요.' } });
+  }
+
+  const game = await getIgdbGame(id);
+  if (!game) {
+    return response.status(404).json({ error: { code: 'GAME_NOT_FOUND', message: '해당 게임을 찾을 수 없습니다.' } });
+  }
+  return response.json({ game: normalizeGameDetail(game) });
 });
 
 export default gamesRouter;

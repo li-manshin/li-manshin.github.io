@@ -109,3 +109,22 @@ export function normalizeGame(game) {
     ubisoftStoreUrl: getUbisoftProductUrl(game),
   };
 }
+
+export function normalizeGameDetail(game) {
+  const companies = list(game.involved_companies);
+  const videos = new Map();
+  for (const video of list(game.videos)) {
+    if (typeof video?.video_id === 'string' && /^[A-Za-z0-9_-]{11}$/.test(video.video_id)) {
+      videos.set(video.video_id, { id: video.video_id, name: video.name ?? null });
+    }
+  }
+
+  return {
+    ...normalizeGame(game),
+    storyline: game.storyline ?? null,
+    artworkUrls: [...new Set(list(game.artworks).map((image) => imageUrl(image, '1080p')).filter(Boolean))],
+    developers: namedReferences(companies.filter((entry) => entry?.developer === true).map(({ company }) => company)),
+    publishers: namedReferences(companies.filter((entry) => entry?.publisher === true).map(({ company }) => company)),
+    videos: [...videos.values()],
+  };
+}

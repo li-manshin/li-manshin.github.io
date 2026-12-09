@@ -63,16 +63,26 @@
                 </ul>
               </section>
             </li>
-            <li><span class="header-nav-item header-nav-pending">인기 차트 <small>준비 중</small></span></li>
+            <li><a class="header-nav-item" id="charts-link" href="./charts.html">인기 차트</a></li>
+            <li><a class="header-nav-item" id="random-link" href="./recommend.html">랜덤 추천</a></li>
             <li><a class="header-nav-item" href="../../" target="_top">포트폴리오</a></li>
           </ul>
         </nav>
         <div class="header-actions">
           <div class="header-search">
-            <button class="header-icon-button" type="button" aria-label="검색 준비 중" aria-disabled="true">
+            <button class="header-icon-button" id="search-toggle" type="button" aria-label="게임 검색"
+                    aria-controls="game-search" aria-expanded="false" disabled>
               <span class="search-icon" aria-hidden="true"></span>
             </button>
-            <span class="header-search-hint" aria-hidden="true">검색 준비 중</span>
+            <form class="header-search-form" id="game-search" role="search" hidden>
+              <label for="game-search-input">게임 제목 검색</label>
+              <div class="header-search-controls">
+                <input id="game-search-input" name="q" type="search" maxlength="120" enterkeyhint="search"
+                       autocomplete="off" aria-describedby="game-search-error" placeholder="게임 제목 입력">
+                <button class="primary-action" type="submit">검색</button>
+              </div>
+              <p class="header-search-error" id="game-search-error" role="status" hidden></p>
+            </form>
           </div>
           <a class="primary-action header-explore" href="#discover">게임 탐색 <span aria-hidden="true">↗</span></a>
         </div>
@@ -138,7 +148,6 @@
           <p id="genres-status" role="status"></p>
           <button class="primary-action" id="genres-retry" type="button">장르 다시 불러오기</button>
         </div>
-        <aside class="game-spotlight" id="game-spotlight" aria-label="선택한 게임" hidden></aside>
         <div class="list-status">
           <p id="games-status" role="status">게임을 불러오는 중입니다…</p>
           <button id="games-retry" type="button" hidden>다시 시도</button>

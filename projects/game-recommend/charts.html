@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>인기 차트 | GAMAC</title>
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700&amp;display=swap">
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/header.css">
+    <link rel="stylesheet" href="./css/charts.css">
+    <script type="module" src="./js/charts.js"></script>
+  </head>
+  <body>
+    <header class="page-header">
+      <nav class="container chart-nav" aria-label="인기 차트 내비게이션">
+        <span class="header-brand"><a id="chart-home" href="./" aria-label="GAMAC 홈">GAMAC</a></span>
+        <a class="header-nav-item" id="chart-discover" href="./#discover">게임 탐색</a>
+      </nav>
+    </header>
+    <main class="container chart-page">
+      <h1>인기 차트</h1>
+      <div class="chart-tabs" role="tablist" aria-label="차트 유형">
+        <button type="button" id="chart-popular" role="tab" aria-controls="chart-panel" aria-selected="true" data-type="popular">역대 인기 게임</button>
+        <button type="button" id="chart-top-rated" role="tab" aria-controls="chart-panel" aria-selected="false" tabindex="-1" data-type="top-rated">높은 평가를 받은 게임</button>
+        <button type="button" id="chart-recent" role="tab" aria-controls="chart-panel" aria-selected="false" tabindex="-1" data-type="recent">최근 출시 인기 게임</button>
+      </div>
+      <section id="chart-panel" role="tabpanel" aria-labelledby="chart-popular">
+        <div class="chart-overview">
+          <p id="chart-criteria"></p>
+          <p class="chart-secondary">동점은 IGDB 게임 ID 오름차순으로 정합니다. 평점과 평가 건수는 IGDB의 이용자 및 외부 평론가 집계입니다.</p>
+          <p class="chart-secondary" id="chart-preview" hidden>정적 데모는 스냅숏에 집계 정보가 저장된 게임만 대상으로 합니다. 전체 IGDB 차트는 서버 연결 환경에서 확인할 수 있습니다.</p>
+          <p class="chart-secondary" id="chart-time" hidden></p>
+        </div>
+        <div class="chart-feedback">
+          <p id="chart-status" role="status">인기 차트를 불러오는 중입니다…</p>
+          <button type="button" id="chart-retry" hidden>다시 시도</button>
+        </div>
+        <ol class="chart-list" id="chart-games" aria-busy="true"></ol>
+      </section>
+    </main>
+  </body>
+</html>

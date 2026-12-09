@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>게임 상세 | GAMAC</title>
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700&amp;display=swap">
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/detail.css">
+    <script type="module" src="./js/detail.js"></script>
+  </head>
+  <body>
+    <header class="detail-header">
+      <nav class="container" aria-label="게임 상세 내비게이션">
+        <a class="detail-brand" id="detail-home" href="./" aria-label="GAMAC 홈">GAMAC</a>
+        <a class="detail-back" id="detail-back" href="./#discover">게임 탐색으로</a>
+      </nav>
+    </header>
+    <main id="game-detail" aria-busy="true">
+      <div class="container detail-feedback" id="detail-feedback">
+        <p id="detail-status" role="status">게임 정보를 불러오는 중입니다…</p>
+        <button class="detail-back" id="detail-retry" type="button" hidden>다시 시도</button>
+      </div>
+      <p class="container detail-preview" id="detail-preview" hidden>발표용 데모입니다. 저장된 IGDB 정보만 표시하므로 일부 상세 항목이 생략됩니다.</p>
+      <article id="detail-content" hidden>
+        <div class="container detail-hero">
+          <div id="detail-backdrop" aria-hidden="true"></div>
+          <div class="detail-hero-body">
+            <div id="detail-cover"></div>
+            <div class="detail-hero-text">
+              <h1 id="detail-title"></h1>
+              <p class="detail-muted" id="detail-date"></p>
+              <ul class="game-tags" id="detail-tags" aria-label="주요 장르 및 특징" hidden></ul>
+              <p id="detail-platforms"></p>
+              <p id="detail-play"></p>
+              <div id="detail-stores"></div>
+            </div>
+          </div>
+        </div>
+        <div class="container detail-sections">
+          <section class="detail-panel" aria-labelledby="detail-about-heading">
+            <h2 id="detail-about-heading">게임 소개</h2>
+            <p class="detail-prose" id="detail-summary"></p>
+            <div id="detail-story" hidden>
+              <h3>줄거리</h3>
+              <p class="detail-prose" id="detail-storyline"></p>
+            </div>
+            <dl class="detail-facts" id="detail-facts"></dl>
+            <div id="detail-rating"></div>
+          </section>
+          <section class="detail-panel" id="detail-media" aria-labelledby="detail-media-heading" hidden>
+            <h2 id="detail-media-heading">미디어</h2>
+          </section>
+          <section class="detail-panel" aria-labelledby="detail-info-heading">
+            <h2 id="detail-info-heading">추가 정보</h2>
+            <dl class="detail-facts" id="detail-info"></dl>
+          </section>
+        </div>
+      </article>
+    </main>
+    <footer class="detail-footer">
+      <div class="container">게임 데이터 <a href="https://www.igdb.com/" target="_blank" rel="noopener noreferrer">IGDB</a></div>
+    </footer>
+  </body>
+</html>

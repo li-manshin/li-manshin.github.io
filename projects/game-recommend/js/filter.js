@@ -1,5 +1,5 @@
-export function createGenreFilter(container, genres, onChange) {
-  const selected = new Set();
+export function createGenreFilter(container, genres, onChange, initialSelection = []) {
+  const selected = new Set(initialSelection);
   const chips = new Map();
   container.replaceChildren();
   container.hidden = genres.length === 0;

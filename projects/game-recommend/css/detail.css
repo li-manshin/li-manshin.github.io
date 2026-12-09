@@ -1,0 +1,242 @@
+.detail-header {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  border-bottom: 1px solid var(--color-border);
+  background: color-mix(in srgb, var(--color-bg) 88%, transparent);
+  backdrop-filter: blur(10px);
+}
+
+.detail-header nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 4.5rem;
+}
+
+.detail-brand {
+  color: var(--color-text);
+  font-size: 1.625rem;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  text-decoration: none;
+}
+
+.detail-brand:hover,
+.detail-panel a,
+.detail-footer a {
+  color: var(--color-accent);
+}
+
+.detail-back {
+  padding: 0.45rem 0.8rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 0.875rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.detail-back:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.detail-feedback {
+  min-height: 12rem;
+  padding: 1.5rem;
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+}
+
+.detail-feedback button {
+  margin-top: 0.75rem;
+}
+
+.detail-preview,
+.detail-muted,
+.detail-facts dt,
+.detail-footer {
+  color: var(--color-text-secondary);
+}
+
+.detail-preview {
+  margin-bottom: 1rem;
+  font-size: 0.875rem;
+}
+
+.detail-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-banner);
+  background: var(--color-surface);
+}
+
+#detail-backdrop,
+.detail-backdrop {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  aspect-ratio: auto;
+}
+
+.detail-backdrop {
+  z-index: auto;
+}
+
+.detail-backdrop::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--color-bg), color-mix(in srgb, var(--color-bg) 72%, transparent) 55%, transparent),
+              linear-gradient(0deg, var(--color-bg), transparent 90%);
+  content: "";
+}
+
+.detail-backdrop > span {
+  display: none;
+}
+
+.detail-hero-body {
+  display: grid;
+  grid-template-columns: minmax(0, 12rem) minmax(0, 1fr);
+  align-items: end;
+  gap: clamp(1rem, 3vw, 2.5rem);
+  min-height: 24rem;
+  padding: clamp(1rem, 4.5vw, 3rem);
+}
+
+.detail-cover {
+  aspect-ratio: 2 / 3;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+}
+
+.detail-cover img {
+  object-fit: contain;
+}
+
+.detail-hero-text {
+  max-width: 46rem;
+  overflow-wrap: anywhere;
+}
+
+.detail-hero h1 {
+  margin-bottom: 0.55rem;
+  font-size: clamp(1.8rem, 5vw, 4rem);
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+.detail-hero-text > :not(h1, [hidden]) + :not([hidden]) {
+  margin-top: 0.55rem;
+}
+
+.detail-hero .game-tags[hidden] {
+  display: none;
+}
+
+#detail-stores .detail-muted {
+  margin-top: 0.35rem;
+  font-size: 0.8125rem;
+}
+
+.detail-sections {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 1.25rem;
+}
+
+.detail-panel {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+  padding: clamp(1rem, 3.5vw, 2rem);
+  overflow-wrap: anywhere;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+}
+
+.detail-panel[hidden] {
+  display: none;
+}
+
+.detail-panel h2 {
+  font-size: 1.3rem;
+}
+
+.detail-panel h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+}
+
+.detail-prose {
+  max-width: 80ch;
+  white-space: pre-wrap;
+}
+
+.detail-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 0.9rem 1.25rem;
+  margin: 0;
+}
+
+.detail-facts dd {
+  margin: 0;
+}
+
+.detail-facts ul,
+.detail-videos {
+  padding-inline-start: 1.25rem;
+  margin: 0;
+}
+
+.detail-media-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: 0.75rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.detail-media-grid a {
+  display: block;
+  border-radius: var(--radius-control);
+}
+
+.detail-media-image {
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+.detail-footer {
+  padding-block: 1rem;
+  border-top: 1px solid var(--color-border);
+  font-size: 0.875rem;
+}
+
+@media (max-width: 640px) {
+  .detail-hero-body {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  #detail-cover {
+    width: min(33%, 8rem);
+    min-width: 5rem;
+  }
+
+  .detail-backdrop::after {
+    background: linear-gradient(0deg, var(--color-bg) 15%, color-mix(in srgb, var(--color-bg) 80%, transparent) 65%, transparent);
+  }
+}

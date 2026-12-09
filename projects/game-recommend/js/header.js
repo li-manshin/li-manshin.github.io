@@ -1,5 +1,8 @@
 const navigation = document.querySelector('#main-navigation');
 const mobileToggle = document.querySelector('.header-toggle');
+const searchToggle = document.querySelector('#search-toggle');
+const searchForm = document.querySelector('#game-search');
+const searchInput = document.querySelector('#game-search-input');
 const mobileLayout = window.matchMedia('(max-width: 900px)');
 const menus = [...navigation.querySelectorAll('.header-menu')].map((item) => ({
   item,
@@ -21,17 +24,36 @@ function setMenu(menu, fromHover = false) {
   activeMenu = menu;
   hoverOnly = fromHover;
   if (menu) {
+    closeSearch();
     menu.trigger.setAttribute('aria-expanded', 'true');
     menu.panel.hidden = false;
   }
 }
 
 function setMobileMenu(open) {
+  if (open) closeSearch();
   navigation.toggleAttribute('data-open', open);
   mobileToggle.setAttribute('aria-expanded', String(open));
   mobileToggle.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
   if (!open) setMenu(null);
 }
+
+export function closeSearch() {
+  searchForm.hidden = true;
+  searchToggle.setAttribute('aria-expanded', 'false');
+}
+
+searchToggle.addEventListener('click', () => {
+  if (!searchForm.hidden) {
+    closeSearch();
+    return;
+  }
+
+  setMobileMenu(false);
+  searchForm.hidden = false;
+  searchToggle.setAttribute('aria-expanded', 'true');
+  searchInput.focus();
+});
 
 for (const menu of menus) {
   menu.trigger.addEventListener('click', () => {
@@ -47,7 +69,7 @@ for (const menu of menus) {
   });
 
   menu.item.addEventListener('pointerenter', (event) => {
-    if (mobileLayout.matches || event.pointerType !== 'mouse') return;
+    if (mobileLayout.matches || event.pointerType !== 'mouse' || !searchForm.hidden) return;
     window.clearTimeout(closeTimer);
     if (activeMenu === menu || activeMenu?.panel.contains(document.activeElement)) return;
     setMenu(menu, true);
@@ -88,11 +110,16 @@ navigation.addEventListener('focusout', (event) => {
 
 document.addEventListener('pointerdown', (event) => {
   if (!navigation.contains(event.target) && !mobileToggle.contains(event.target)) setMobileMenu(false);
+  if (!searchForm.contains(event.target) && !searchToggle.contains(event.target)) closeSearch();
 });
 
 document.addEventListener('keydown', (event) => {
   if (event.key !== 'Escape') return;
-  if (activeMenu) {
+  if (!searchForm.hidden) {
+    closeSearch();
+    searchToggle.focus();
+    event.preventDefault();
+  } else if (activeMenu) {
     const { trigger } = activeMenu;
     const restoreFocus = activeMenu.item.contains(document.activeElement);
     setMenu(null);

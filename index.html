@@ -10,15 +10,17 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&amp;family=Noto+Sans+KR:wght@400;500;600;700;800&amp;display=swap">
   <link rel="stylesheet" href="./portfolio/style.css">
+  <script type="module" src="./portfolio/profile.js"></script>
   <script type="module" src="./portfolio/chat.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#about">본문으로 건너뛰기</a>
   <header class="site-header">
     <div class="frame header-inner">
-      <a class="wordmark" href="./">Limhanshin<span>.</span></a>
+      <a class="wordmark" href="./"><span data-display-name>Limhanshin</span><span class="name-dot">.</span></a>
       <nav aria-label="포트폴리오 메뉴">
         <a href="#about">소개</a>
+        <a href="#profile">기본 정보</a>
         <a href="#projects">프로젝트</a>
         <a href="#chat">챗봇</a>
       </nav>
@@ -27,8 +29,9 @@
   <main class="frame">
     <section class="intro" id="about" aria-labelledby="intro-title">
       <div>
-        <h1 id="intro-title">안녕하세요,<br>Limhanshin입니다<span>.</span></h1>
-        <p class="intro-text">게임을 고르는 과정을 더 편하게 만들고 싶어, 판매처와 기기, 장르를 기준으로 게임을 탐색하는 웹 프로젝트 <strong>GAMAC</strong>을 만들고 있습니다.</p>
+        <h1 id="intro-title">안녕하세요,<br><span data-display-name>Limhanshin</span>입니다<span class="name-dot">.</span></h1>
+        <p class="intro-text intro-lead" id="profile-tagline">게임을 고르는 과정을 더 편하게 만드는 웹 프로젝트를 개발합니다.</p>
+        <p class="intro-text" id="profile-bio">판매처, 기기, 장르를 기준으로 게임을 탐색할 수 있도록 GAMAC을 만들었습니다.</p>
         <a class="primary-link" href="#projects">프로젝트 둘러보기 <span aria-hidden="true">↓</span></a>
       </div>
       <dl class="project-facts">
@@ -38,44 +41,90 @@
       </dl>
     </section>
 
+    <section class="profile-section" id="profile" aria-labelledby="profile-title">
+      <h2 id="profile-title">기본 정보</h2>
+      <dl class="profile-facts">
+        <div><dt>이름</dt><dd data-display-name>Limhanshin</dd></div>
+        <div><dt>전공</dt><dd id="profile-major">미입력</dd></div>
+        <div><dt>관심 분야</dt><dd id="profile-interests">게임 탐색 및 추천</dd></div>
+        <div><dt>GitHub</dt><dd><a href="https://github.com/li-manshin" data-github-link target="_blank" rel="noopener noreferrer">li-manshin</a></dd></div>
+      </dl>
+      <p id="profile-status" class="profile-muted" role="status" hidden></p>
+    </section>
+
+    <div class="profile-records">
+      <section class="profile-section" id="education" aria-labelledby="education-title">
+        <h2 id="education-title">학력</h2>
+        <div id="education-entries"><p class="profile-muted">학력 정보가 아직 입력되지 않았습니다.</p></div>
+      </section>
+      <section class="profile-section" id="certifications" aria-labelledby="certifications-title">
+        <h2 id="certifications-title">자격증</h2>
+        <div id="certification-entries"><p class="profile-muted">자격증 정보가 아직 입력되지 않았습니다.</p></div>
+      </section>
+    </div>
+
+    <section class="profile-section" id="skills" aria-labelledby="skills-title">
+      <h2 id="skills-title">기술 스택</h2>
+      <ul class="profile-tags" id="profile-skills" aria-label="프로젝트에 사용한 기술" hidden></ul>
+    </section>
+
     <section class="project-section" id="projects" aria-labelledby="projects-title">
       <div class="section-heading">
         <div>
           <h2 id="projects-title">GAMAC</h2>
-          <p>게임 추천을 둘러보고, 원하는 판매처나 기기와 장르를 골라 게임을 찾아보세요.</p>
+          <p id="project-description">판매처, 지원 기기, 장르를 기준으로 게임을 탐색하고 추천받을 수 있는 개인 제작 웹서비스입니다.</p>
         </div>
-        <a class="secondary-link" href="./projects/game-recommend/" target="_blank" rel="noopener">GAMAC 새 탭에서 열기 <span aria-hidden="true">↗</span></a>
+        <div class="project-links">
+          <a class="secondary-link" id="project-site" href="./projects/game-recommend/" target="_blank" rel="noopener noreferrer">GAMAC 새 탭에서 열기 <span aria-hidden="true">↗</span></a>
+          <a class="secondary-link" id="project-repository" href="https://github.com/li-manshin/li-manshin.github.io" target="_blank" rel="noopener noreferrer">GitHub 저장소 <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
-      <iframe class="project-preview" src="./projects/game-recommend/" title="GAMAC 게임 탐색 데모" loading="lazy"></iframe>
+      <div class="project-summary" id="project-summary" hidden>
+        <div>
+          <h3>구현 기능</h3>
+          <ul class="profile-tags" id="project-features"></ul>
+        </div>
+        <div>
+          <h3>사용 기술</h3>
+          <ul class="profile-tags" id="project-technologies"></ul>
+        </div>
+      </div>
+      <p class="profile-muted" id="project-preview-note">아래 미리보기는 저장된 IGDB 데이터로 작동하는 정적 데모입니다. 게임 검색과 전체 IGDB 차트는 백엔드에 연결된 GAMAC에서 사용할 수 있습니다.</p>
+      <iframe class="project-preview" id="project-preview" src="./projects/game-recommend/?preview=static" title="GAMAC 게임 탐색 데모" loading="lazy"></iframe>
+      <p class="preview-fallback" id="preview-fallback" role="status" hidden>미리보기를 불러오지 못했습니다. 위의 GAMAC 버튼으로 프로젝트를 열 수 있습니다.</p>
     </section>
 
     <section class="chat-section" id="chat" aria-labelledby="chat-title">
       <div class="chat-intro">
         <h2 id="chat-title">포트폴리오 챗봇</h2>
-        <p>GAMAC과 포트폴리오에 관한 질문을 해 보세요.</p>
-        <p id="chat-status" class="chat-status" role="status">미리 준비한 질문으로 체험할 수 있습니다.</p>
+        <p>제작자의 소개, 사용 기술, 학력·자격증이나 GAMAC 프로젝트에 관해 질문해 보세요.</p>
+        <p id="chat-status" class="chat-status" role="status">정적 안내 모드입니다. 예시 질문으로 공개 프로필을 확인할 수 있습니다.</p>
+        <p id="chat-privacy" class="profile-muted" hidden>자유 질문은 Gemini로 전송되며, 무료 등급에서는 Google의 제품 개선에 사용될 수 있습니다. 민감한 개인정보를 입력하지 마세요.</p>
       </div>
       <div class="chat-panel">
         <div id="chat-log" class="chat-log" role="log" aria-label="챗봇 대화" aria-live="polite">
-          <p class="chat-message"><span class="chat-speaker">챗봇</span>안녕하세요! GAMAC을 소개해 드릴게요.</p>
+          <p class="chat-message"><span class="chat-speaker">안내</span>안녕하세요! 공개 포트폴리오의 내용을 안내해 드릴게요.</p>
         </div>
         <div id="chat-suggestions" class="chat-suggestions" aria-label="챗봇 예시 질문">
-          <button type="button" data-question="project">GAMAC은 무엇인가요?</button>
-          <button type="button" data-question="filters">게임은 어떻게 찾나요?</button>
-          <button type="button" data-question="data">데이터는 어디에서 오나요?</button>
+          <button type="button" data-topic="projects">GAMAC은 무엇인가요?</button>
+          <button type="button" data-topic="features">GAMAC의 구현 기능은 무엇인가요?</button>
+          <button type="button" data-topic="data">IGDB는 어떤 용도로 사용했나요?</button>
+          <button type="button" data-topic="skills">어떤 기술을 사용했나요?</button>
+          <button type="button" data-topic="education">학력은 어떻게 되나요?</button>
         </div>
         <form id="chat-form" class="chat-form" hidden>
           <label for="chat-input" class="visually-hidden">메시지</label>
-          <input id="chat-input" type="text" placeholder="질문을 입력하세요" maxlength="1000" required>
+            <input id="chat-input" type="text" placeholder="질문을 입력하세요" maxlength="1000" enterkeyhint="send" autocomplete="off" aria-describedby="chat-privacy" required>
           <button type="submit">보내기</button>
+          <button id="chat-retry" type="button" hidden>다시 시도</button>
         </form>
       </div>
     </section>
   </main>
   <footer class="site-footer">
     <div class="frame footer-inner">
-      <span>Limhanshin</span>
-      <a href="https://github.com/li-manshin" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+      <span data-display-name>Limhanshin</span>
+      <a href="https://github.com/li-manshin" data-github-link target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
     </div>
   </footer>
 </body>

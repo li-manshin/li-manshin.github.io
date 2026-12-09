@@ -1,3 +1,4 @@
+import { gameDetailUrl } from './api.js';
 import { getDeviceGroups } from './game-card.js';
 
 const hero = document.querySelector('#featured');
@@ -102,8 +103,8 @@ function renderHeadline(game, pill) {
 }
 
 function gameLink(link, id) {
-  link.href = `#game-${id}`;
-  link.dataset.gameJump = String(id);
+  link.href = gameDetailUrl(id);
+  link.dataset.gameDetail = '';
 }
 
 function platformBadge(label) {

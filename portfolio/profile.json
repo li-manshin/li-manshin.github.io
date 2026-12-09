@@ -1,0 +1,26 @@
+{
+  "displayName": "Limhanshin",
+  "tagline": "게임을 고르는 과정을 더 편하게 만드는 웹 프로젝트를 개발합니다.",
+  "bio": "판매처, 기기, 장르를 기준으로 게임을 탐색할 수 있도록 GAMAC을 만들었습니다.",
+  "major": null,
+  "interests": ["게임 탐색 및 추천"],
+  "education": [],
+  "certifications": [],
+  "skills": ["HTML", "CSS", "Vanilla JavaScript", "Node.js", "Express", "Git", "GitHub", "IGDB API v4", "Twitch OAuth 2.0"],
+  "links": {
+    "github": "https://github.com/li-manshin"
+  },
+  "projects": [
+    {
+      "id": "gamac",
+      "name": "GAMAC",
+      "description": "판매처, 지원 기기, 장르를 기준으로 게임을 탐색하고 추천받을 수 있는 개인 제작 웹서비스입니다.",
+      "features": ["장르 OR 필터", "판매처별·기기별 탐색", "게임 검색", "게임 상세 화면", "인기 차트", "랜덤 게임 추천"],
+      "technologies": ["HTML", "CSS", "Vanilla JavaScript", "Node.js", "Express", "IGDB API v4", "Twitch OAuth 2.0"],
+      "dataSource": "GAMAC은 IGDB API v4로 게임 목록, 장르, 표지 이미지, 출시일과 게임 상세 정보를 조회합니다.",
+      "previewNote": "아래 미리보기는 저장된 IGDB 데이터로 작동하는 정적 데모입니다. 게임 검색과 전체 IGDB 차트는 백엔드에 연결된 GAMAC에서 사용할 수 있습니다.",
+      "repositoryUrl": "https://github.com/li-manshin/li-manshin.github.io",
+      "siteUrl": "./projects/game-recommend/"
+    }
+  ]
+}

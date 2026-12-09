@@ -1,3 +1,5 @@
+import { gameDetailUrl } from './api.js';
+
 const PLAY_MODES = new Map([
   [1, '싱글플레이'],
   [2, '멀티플레이'],
@@ -23,13 +25,13 @@ const STORE_RULES = [
   { name: 'Amazon', types: ['amazon'], path: /^(?:www\.)?amazon\.(?:com|co\.uk|co\.jp|de|es|fr|in|it|jp)\/dp\/[a-z\d]{10}\/?$/i, requiresLink: true },
 ];
 
-function textElement(tag, text) {
+export function textElement(tag, text) {
   const element = document.createElement(tag);
   element.textContent = text;
   return element;
 }
 
-function webUrl(value) {
+export function webUrl(value) {
   if (typeof value !== 'string') return null;
   try {
     const url = new URL(value);
@@ -39,7 +41,7 @@ function webUrl(value) {
   }
 }
 
-function uniqueNames(entries) {
+export function uniqueNames(entries) {
   const names = new Map();
   for (const { name } of entries) {
     const label = name?.trim();
@@ -48,20 +50,17 @@ function uniqueNames(entries) {
   return [...names.values()];
 }
 
-function createCover(game) {
+export function createGameImage(candidates, { className = '', lazy = true } = {}) {
   const cover = document.createElement('div');
-  cover.className = 'game-cover';
+  cover.className = `game-cover ${className}`.trim();
   const placeholder = textElement('span', '이미지 없음');
   cover.append(placeholder);
 
-  const screenshots = [...new Set(game.screenshotUrls)];
-  const candidates = screenshots.map((source) => ({ source, screenshot: true }));
-  candidates.push({ source: game.coverUrl, screenshot: false });
   const sources = candidates.filter(({ source }) => webUrl(source));
   if (!sources.length) return cover;
 
   const image = document.createElement('img');
-  image.loading = 'lazy';
+  image.loading = lazy ? 'lazy' : 'eager';
   image.decoding = 'async';
   let current;
 
@@ -73,12 +72,12 @@ function createCover(game) {
       return;
     }
 
-    image.alt = `${game.title} ${current.screenshot ? '스크린샷' : '표지'}`;
+    image.alt = current.alt;
     image.src = current.source;
   }
 
   image.addEventListener('load', () => {
-    if (current.screenshot && image.naturalWidth <= image.naturalHeight) {
+    if (current.landscape && image.naturalWidth <= image.naturalHeight) {
       loadNext();
       return;
     }
@@ -93,7 +92,7 @@ function createCover(game) {
   return cover;
 }
 
-function getStores(game) {
+export function getStores(game) {
   const stores = new Map();
   if (game.steam) {
     const link = (game.steam.storeUrls ?? []).map(webUrl).find((url) =>
@@ -118,7 +117,7 @@ function getStores(game) {
   return stores;
 }
 
-function playModes(game) {
+export function playModes(game) {
   const modes = new Set(game.gameModes.map(({ id }) => id));
   if (game.multiplayerModes.some((mode) => mode.onlineCoop === true || mode.offlineCoop === true)) {
     modes.add(3);
@@ -166,7 +165,7 @@ function createPlayModeList(game) {
   return list;
 }
 
-function createStoreItem([name, url]) {
+export function createStoreItem([name, url]) {
   const item = document.createElement('li');
   if (!url) {
     item.append(textElement('span', name));
@@ -227,10 +226,14 @@ export function createGameCard(game) {
   card.className = 'game-card';
   const body = document.createElement('div');
   body.className = 'card-body';
-  const title = textElement('h3', game.title);
+  const title = document.createElement('h3');
   title.id = `game-${game.id}`;
-  title.title = game.title;
-  title.tabIndex = 0;
+  const link = textElement('a', game.title);
+  link.className = 'game-card-link';
+  link.href = gameDetailUrl(game.id);
+  link.title = game.title;
+  link.dataset.gameDetail = '';
+  title.append(link);
   body.append(title);
 
   const tags = uniqueNames([...game.genres, ...game.themes, ...game.keywords]).slice(0, 5);
@@ -245,6 +248,9 @@ export function createGameCard(game) {
   meta.append(createDeviceList(game.platforms), createPlayModeList(game));
   body.append(meta, createStoreActions(game));
 
-  card.append(createCover(game), body);
+  const screenshots = [...new Set(game.screenshotUrls)].map((source) => ({
+    source, alt: `${game.title} 스크린샷`, landscape: true,
+  }));
+  card.append(createGameImage([...screenshots, { source: game.coverUrl, alt: `${game.title} 표지` }]), body);
   return card;
 }
