@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>GAMAC | 게임 탐색 및 추천 웹서비스</title>
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800;900&amp;family=Noto+Sans+KR:wght@400;600;700&amp;display=swap">
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/header.css">
+    <link rel="stylesheet" href="./css/home.css">
+    <script type="module" src="./js/header.js"></script>
+    <script type="module" src="./js/main.js"></script>
+  </head>
+  <body>
+    <header class="page-header">
+      <div class="container header-bar">
+        <h1 class="header-brand"><a href="./" aria-label="GAMAC 홈">GAMAC</a></h1>
+        <button class="header-icon-button header-toggle" type="button" aria-label="메뉴 열기"
+                aria-controls="main-navigation" aria-expanded="false">
+          <span class="hamburger-icon" aria-hidden="true"></span>
+        </button>
+        <nav class="header-navigation" id="main-navigation" aria-label="주 메뉴">
+          <ul class="header-nav-list" role="list">
+            <li><a class="header-nav-item" href="./" aria-current="page">홈</a></li>
+            <li class="header-menu">
+              <button class="header-nav-item" type="button" aria-expanded="false" aria-controls="platform-menu">
+                플랫폼별 <span class="nav-chevron" aria-hidden="true"></span>
+              </button>
+              <section class="mega-panel" id="platform-menu" tabindex="0" aria-labelledby="platform-menu-title"
+                       aria-describedby="platform-menu-status" hidden>
+                <div class="mega-heading">
+                  <h2 id="platform-menu-title">판매 플랫폼</h2>
+                  <p id="platform-menu-status">IGDB에 등록된 판매처 정보 기준</p>
+                </div>
+                <ul class="mega-grid" role="list">
+                  <li><button class="mega-option" type="button" data-store="steam" aria-pressed="false"><span class="category-icon" aria-hidden="true">S</span><span class="mega-label">Steam</span></button></li>
+                  <li><button class="mega-option" type="button" data-store="epic" aria-pressed="false"><span class="category-icon" aria-hidden="true">E</span><span class="mega-label">Epic Games Store</span></button></li>
+                  <li><span class="category-icon" aria-hidden="true">R</span><span>Rockstar Games <small class="mega-pending">준비 중</small></span></li>
+                  <li><span class="category-icon" aria-hidden="true">EA</span><span>EA <small class="mega-pending">준비 중</small></span></li>
+                  <li><button class="mega-option" type="button" data-store="ubisoft" aria-pressed="false"><span class="category-icon" aria-hidden="true">U</span><span class="mega-label">Ubisoft</span></button></li>
+                  <li><button class="mega-option" type="button" data-store="gog" aria-pressed="false"><span class="category-icon" aria-hidden="true">G</span><span class="mega-label">GOG</span></button></li>
+                  <li><span class="category-icon" aria-hidden="true">···</span><span>기타 <small class="mega-pending">준비 중</small></span></li>
+                </ul>
+              </section>
+            </li>
+            <li class="header-menu">
+              <button class="header-nav-item" type="button" aria-expanded="false" aria-controls="device-menu">
+                기기별 <span class="nav-chevron" aria-hidden="true"></span>
+              </button>
+              <section class="mega-panel" id="device-menu" tabindex="0" aria-labelledby="device-menu-title" hidden>
+                <div class="mega-heading">
+                  <h2 id="device-menu-title">지원 기기</h2>
+                </div>
+                <ul class="mega-grid mega-grid-devices" role="list">
+                  <li><button class="mega-option" type="button" data-device="pc" aria-pressed="false"><span class="category-icon icon-screen" aria-hidden="true"></span><span class="mega-label">PC</span></button></li>
+                  <li><button class="mega-option" type="button" data-device="playstation" aria-pressed="false"><span class="category-icon" aria-hidden="true">PS</span><span class="mega-label">PlayStation</span></button></li>
+                  <li><button class="mega-option" type="button" data-device="xbox" aria-pressed="false"><span class="category-icon" aria-hidden="true">X</span><span class="mega-label">Xbox</span></button></li>
+                  <li><button class="mega-option" type="button" data-device="switch" aria-pressed="false"><span class="category-icon icon-switch" aria-hidden="true"></span><span class="mega-label">Nintendo Switch</span></button></li>
+                  <li><button class="mega-option" type="button" data-device="mobile" aria-pressed="false"><span class="category-icon icon-phone" aria-hidden="true"></span><span class="mega-label">Mobile</span></button></li>
+                </ul>
+              </section>
+            </li>
+            <li><span class="header-nav-item header-nav-pending">인기 차트 <small>준비 중</small></span></li>
+          </ul>
+        </nav>
+        <div class="header-actions">
+          <div class="header-search">
+            <button class="header-icon-button" type="button" aria-label="검색 준비 중" aria-disabled="true">
+              <span class="search-icon" aria-hidden="true"></span>
+            </button>
+            <span class="header-search-hint" aria-hidden="true">검색 준비 중</span>
+          </div>
+          <a class="primary-action header-explore" href="#discover">게임 탐색 <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </header>
+    <p class="demo-note" id="demo-note" hidden>발표용 데모 · 저장된 IGDB 데이터로 탐색할 수 있습니다.</p>
+    <main id="home">
+      <section class="hero" id="featured" aria-label="인기 게임">
+        <div class="hero-backdrop" id="hero-backdrop" aria-hidden="true"></div>
+        <div class="container hero-shell">
+          <div class="hero-feedback" id="hero-feedback">
+            <p id="hero-status" role="status">게임을 불러오는 중입니다…</p>
+            <button class="primary-action" id="hero-retry" type="button" hidden>다시 시도</button>
+          </div>
+          <div class="hero-stage" id="hero-stage" hidden>
+            <div class="hero-copy" id="hero-copy" aria-live="polite">
+              <p class="hero-label">인기 게임</p>
+              <h2 class="hero-title" id="hero-title"></h2>
+              <p class="hero-summary" id="hero-summary"></p>
+              <ul class="hero-platforms" id="hero-platforms" aria-label="지원 기기" role="list"></ul>
+              <a class="primary-action" id="hero-action" href="#discover">게임 살펴보기 <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="hero-collage" id="hero-collage" aria-hidden="true"></div>
+            <div class="hero-controls" id="hero-controls" role="group" aria-label="인기 게임 슬라이드 조작">
+              <span class="slide-position" id="slide-position"></span>
+              <div class="slide-dots" id="slide-dots" role="group" aria-label="슬라이드 선택"></div>
+              <button class="arrow-control" id="hero-previous" type="button" aria-label="이전 인기 게임">←</button>
+              <button class="arrow-control" id="hero-next" type="button" aria-label="다음 인기 게임">→</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="container home-section" id="recommendations" aria-labelledby="recommendations-heading" hidden>
+        <div class="section-heading">
+          <h2 id="recommendations-heading">오늘의 추천</h2>
+          <div class="section-actions">
+            <a class="section-link" href="#discover">전체 게임 보기 <span aria-hidden="true">↗</span></a>
+            <button class="arrow-control" id="recommendations-previous" type="button" aria-label="이전 추천 게임" aria-controls="poster-track">←</button>
+            <button class="arrow-control" id="recommendations-next" type="button" aria-label="다음 추천 게임" aria-controls="poster-track">→</button>
+          </div>
+        </div>
+        <ul class="poster-track" id="poster-track" role="list"></ul>
+      </section>
+
+      <section class="container home-section" id="genres" aria-labelledby="genres-heading" hidden>
+        <div class="section-heading">
+          <h2 id="genres-heading">장르별 탐색</h2>
+        </div>
+        <ul class="genre-grid" id="genre-grid" role="list"></ul>
+      </section>
+
+      <section class="container home-section discover-section" id="discover" aria-labelledby="games-heading">
+        <div class="section-heading">
+          <h2 id="games-heading" tabindex="-1">전체 게임 탐색</h2>
+        </div>
+        <div class="browse-scope" id="browse-scope" hidden>
+          <p id="browse-scope-label" role="status"></p>
+          <button id="scope-reset" type="button">탐색 초기화</button>
+        </div>
+        <div class="genre-filters" id="genre-filters" role="group" aria-label="장르 필터" hidden></div>
+        <div class="list-status" id="genres-feedback" hidden>
+          <p id="genres-status" role="status"></p>
+          <button class="primary-action" id="genres-retry" type="button">장르 다시 불러오기</button>
+        </div>
+        <aside class="game-spotlight" id="game-spotlight" aria-label="선택한 게임" hidden></aside>
+        <div class="list-status">
+          <p id="games-status" role="status">게임을 불러오는 중입니다…</p>
+          <button id="games-retry" type="button" hidden>다시 시도</button>
+        </div>
+        <div id="game-grid" class="game-grid" aria-busy="true"></div>
+        <div class="browse-more">
+          <button class="primary-action" id="games-more" type="button" aria-controls="game-grid" hidden>더 보기</button>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-content">
+        <a class="footer-brand" href="./" aria-label="GAMAC 홈">GAMAC</a>
+        <span>게임 데이터 <a href="https://www.igdb.com/" target="_blank" rel="noopener noreferrer">IGDB</a></span>
+        <a href="#home" id="back-to-top">맨 위로 <span aria-hidden="true">↑</span></a>
+      </div>
+    </footer>
+  </body>
+</html>
