@@ -1,6 +1,10 @@
 import { apiUrl, remoteApi, staticDemo } from '../api-client.js';
 import { profileAnswer, publicChatProfile } from './chat-profile.js';
 
+const widget = document.querySelector('#chat-widget');
+const panel = document.querySelector('#chat');
+const toggle = document.querySelector('#chat-toggle');
+const close = document.querySelector('#chat-close');
 const log = document.querySelector('#chat-log');
 const status = document.querySelector('#chat-status');
 const suggestions = document.querySelector('#chat-suggestions');
@@ -13,6 +17,39 @@ let ready = false;
 let pending = false;
 let exampleProfile;
 let blockedUntil = 0;
+
+function adjustViewport() {
+  if (panel.hidden || !window.visualViewport) return;
+  const { height, offsetTop } = window.visualViewport;
+  widget.style.setProperty('--chat-viewport-height', `${height}px`);
+  widget.style.setProperty('--chat-keyboard-offset', `${Math.max(0, window.innerHeight - height - offsetTop)}px`);
+}
+
+function showChat(open) {
+  panel.hidden = !open;
+  toggle.setAttribute('aria-expanded', String(open));
+  toggle.setAttribute('aria-label', open ? '챗봇 닫기' : '챗봇 열기');
+  if (open) {
+    adjustViewport();
+    close.focus({ preventScroll: true });
+    log.scrollTop = log.scrollHeight;
+  } else {
+    widget.style.removeProperty('--chat-viewport-height');
+    widget.style.removeProperty('--chat-keyboard-offset');
+    toggle.focus({ preventScroll: true });
+  }
+}
+
+toggle.addEventListener('click', () => showChat(panel.hidden));
+close.addEventListener('click', () => showChat(false));
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && !panel.hidden) {
+    event.preventDefault();
+    showChat(false);
+  }
+});
+window.visualViewport?.addEventListener('resize', adjustViewport);
+window.visualViewport?.addEventListener('scroll', adjustViewport);
 
 function addMessage(label, content, user = false) {
   const message = document.createElement('p');
@@ -105,7 +142,9 @@ async function sendQuestion() {
   } finally {
     pending = false;
     updateControls();
-    input.focus({ preventScroll: true });
+    if (!panel.hidden && panel.contains(document.activeElement) && document.activeElement !== close) {
+      input.focus({ preventScroll: true });
+    }
   }
 }
 

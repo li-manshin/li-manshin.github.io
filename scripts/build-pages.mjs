@@ -18,6 +18,7 @@ const files = [
   'index.html',
   'portfolio/chat-profile.js',
   'portfolio/chat.js',
+  'portfolio/contact.js',
   'portfolio/profile.js',
   'portfolio/profile.json',
   'portfolio/style.css',

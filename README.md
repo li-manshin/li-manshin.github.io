@@ -4,7 +4,7 @@
 
 [GAMAC 발표용 데모](https://li-manshin.github.io/projects/game-recommend/)에서는 저장된 IGDB 데이터로 홈 화면과 판매처·기기·장르 탐색을 체험할 수 있습니다.
 
-[개인 포트폴리오](https://li-manshin.github.io/)에는 소개, 내장 GAMAC 데모, 프로젝트 안내 챗봇이 있습니다.
+[개인 포트폴리오](https://li-manshin.github.io/)에는 소개, GAMAC 프로젝트 링크, 연락 양식과 개인 소개 챗봇이 있습니다.
 
 ## GAMAC 주요 기능 계획
 
@@ -39,7 +39,7 @@ npm run dev
 
 GitHub 저장소의 **Settings → Secrets and variables → Actions → Variables**에서 `API_ORIGIN`에 Render에서 발급된 공개 HTTPS 오리진을 입력하면 Pages 빌드가 그 주소를 사용합니다. 경로, 쿼리, 인증 정보 없이 오리진만 입력합니다. 이 변수는 브라우저에 공개되는 주소입니다. 로컬에서도 같은 이름의 프로세스 환경변수를 지정해 운영 연결용 빌드를 만들 수 있습니다.
 
-`API_ORIGIN`이 없는 Pages 빌드는 IGDB 스냅숏과 챗봇 예시 질문을 사용합니다. Express의 로컬 개발 화면은 기존 상대 API 경로로 요청합니다. 포트폴리오 iframe과 `?preview=static`을 지정한 GAMAC은 항상 정적 미리보기입니다.
+`API_ORIGIN`이 없는 Pages 빌드는 IGDB 스냅숏과 챗봇 예시 질문을 사용합니다. Express의 로컬 개발 화면은 기존 상대 API 경로로 요청합니다. `?preview=static`을 지정한 GAMAC은 항상 정적 미리보기입니다.
 
 ## Render 백엔드 배포 준비
 
